@@ -1,0 +1,27 @@
+{
+  "doc_key": "engagement_survey",
+  "doc_title": "Engagement Survey",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "organizational_behavior",
+  "submodule_id": "engagement_tracking",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "organizational_behavior",
+    "submodule": "engagement_tracking",
+    "reference_doc_id": "engagement_survey",
+    "evidence_gaps": [
+      "response-anonymity model",
+      "survey-dimension catalog"
+    ]
+  }
+}

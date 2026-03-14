@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "org_design",
+    "reporting_lines"
+  ]
+}

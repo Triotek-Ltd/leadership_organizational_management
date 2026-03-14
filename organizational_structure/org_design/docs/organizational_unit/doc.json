@@ -1,0 +1,28 @@
+{
+  "doc_key": "organizational_unit",
+  "doc_title": "Organizational Unit",
+  "doc_kind": "master",
+  "status": "draft",
+  "module_id": "organizational_structure",
+  "submodule_id": "org_design",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "master",
+  "classification": {
+    "archetype": "master",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "organizational_structure",
+    "submodule": "org_design",
+    "reference_doc_id": "organizational_unit",
+    "evidence_gaps": [
+      "hierarchy depth",
+      "effective dating",
+      "restructuring rules"
+    ]
+  }
+}

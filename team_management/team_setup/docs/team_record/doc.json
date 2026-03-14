@@ -1,0 +1,27 @@
+{
+  "doc_key": "team_record",
+  "doc_title": "Team Record",
+  "doc_kind": "master",
+  "status": "draft",
+  "module_id": "team_management",
+  "submodule_id": "team_setup",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "master",
+  "classification": {
+    "archetype": "master",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "team_management",
+    "submodule": "team_setup",
+    "reference_doc_id": "team_record",
+    "evidence_gaps": [
+      "team taxonomy",
+      "team-lifecycle rules"
+    ]
+  }
+}

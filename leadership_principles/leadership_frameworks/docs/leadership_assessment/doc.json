@@ -1,0 +1,27 @@
+{
+  "doc_key": "leadership_assessment",
+  "doc_title": "Leadership Assessment",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "leadership_principles",
+  "submodule_id": "leadership_frameworks",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "leadership_principles",
+    "submodule": "leadership_frameworks",
+    "reference_doc_id": "leadership_assessment",
+    "evidence_gaps": [
+      "scoring scheme",
+      "confidentiality rules"
+    ]
+  }
+}

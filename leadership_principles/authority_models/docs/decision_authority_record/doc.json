@@ -1,0 +1,27 @@
+{
+  "doc_key": "decision_authority_record",
+  "doc_title": "Decision Authority Record",
+  "doc_kind": "configuration",
+  "status": "draft",
+  "module_id": "leadership_principles",
+  "submodule_id": "authority_models",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "configuration",
+  "classification": {
+    "archetype": "configuration",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "leadership_principles",
+    "submodule": "authority_models",
+    "reference_doc_id": "decision_authority_record",
+    "evidence_gaps": [
+      "delegation constraints",
+      "approval-threshold definitions"
+    ]
+  }
+}

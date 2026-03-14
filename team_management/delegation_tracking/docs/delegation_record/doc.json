@@ -1,0 +1,26 @@
+{
+  "doc_key": "delegation_record",
+  "doc_title": "Delegation Record",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "team_management",
+  "submodule_id": "delegation_tracking",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "team_management",
+    "submodule": "delegation_tracking",
+    "reference_doc_id": "delegation_record",
+    "evidence_gaps": [
+      "temporary-vs-standing delegation rules"
+    ]
+  }
+}

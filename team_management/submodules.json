@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "delegation_tracking",
+    "team_setup"
+  ]
+}

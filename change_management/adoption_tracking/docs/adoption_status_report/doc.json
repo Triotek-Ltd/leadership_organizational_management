@@ -1,0 +1,27 @@
+{
+  "doc_key": "adoption_status_report",
+  "doc_title": "Adoption Status Report",
+  "doc_kind": "ledger",
+  "status": "draft",
+  "module_id": "change_management",
+  "submodule_id": "adoption_tracking",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "ledger",
+  "classification": {
+    "archetype": "ledger",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "change_management",
+    "submodule": "adoption_tracking",
+    "reference_doc_id": "adoption_status_report",
+    "evidence_gaps": [
+      "adoption metrics",
+      "resistance-measurement model"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "doc_key": "reporting_line",
+  "doc_title": "Reporting Line",
+  "doc_kind": "ledger",
+  "status": "draft",
+  "module_id": "organizational_structure",
+  "submodule_id": "reporting_lines",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "ledger",
+  "classification": {
+    "archetype": "ledger",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "organizational_structure",
+    "submodule": "reporting_lines",
+    "reference_doc_id": "reporting_line",
+    "evidence_gaps": [
+      "person-vs-position linkage",
+      "effective-date governance"
+    ]
+  }
+}

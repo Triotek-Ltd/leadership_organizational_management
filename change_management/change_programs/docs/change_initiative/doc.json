@@ -1,0 +1,27 @@
+{
+  "doc_key": "change_initiative",
+  "doc_title": "Change Initiative",
+  "doc_kind": "workflow_case",
+  "status": "draft",
+  "module_id": "change_management",
+  "submodule_id": "change_programs",
+  "app_id": "leadership_organizational_management",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "workflow_case",
+  "classification": {
+    "archetype": "workflow_case",
+    "bundle": "management"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "management",
+    "app": "leadership_organizational_management",
+    "module": "change_management",
+    "submodule": "change_programs",
+    "reference_doc_id": "change_initiative",
+    "evidence_gaps": [
+      "sponsorship model",
+      "phase-gate rules"
+    ]
+  }
+}

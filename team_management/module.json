@@ -1,0 +1,8 @@
+{
+  "id": "team_management",
+  "title": "Team Management",
+  "app_id": "leadership_organizational_management",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}
