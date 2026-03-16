@@ -54,7 +54,9 @@
       "workflow_state"
     ],
     "field_purposes": {
-      "workflow_state": "lifecycle_state"
+      "workflow_state": "lifecycle_state",
+      "related_decision_authority_record": "relation_collection",
+      "related_leadership_assessment": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -89,6 +91,8 @@
     }
   },
   "workflow_hints": {},
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "decision_authority_record",
     "leadership_assessment"

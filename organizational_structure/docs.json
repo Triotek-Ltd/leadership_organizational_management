@@ -1,8 +1,8 @@
 {
   "docs": [
+    "org_change_case",
     "organizational_unit",
     "position_record",
-    "org_change_case",
     "reporting_line"
   ]
 }

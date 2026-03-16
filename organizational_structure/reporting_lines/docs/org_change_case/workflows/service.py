@@ -11,7 +11,7 @@ TERMINAL_STATES = ['closed', 'archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['proposed', 'in_review', 'approved', 'rejected', 'implemented'], 'transitions_to': None}, 'submit': {'allowed_in_states': ['proposed', 'in_review', 'approved', 'rejected', 'implemented'], 'transitions_to': 'in_review'}, 'review': {'allowed_in_states': ['proposed', 'in_review', 'approved', 'rejected', 'implemented'], 'transitions_to': 'in_review'}, 'approve': {'allowed_in_states': ['proposed', 'in_review', 'approved', 'rejected', 'implemented'], 'transitions_to': 'approved'}, 'reject': {'allowed_in_states': ['proposed', 'in_review', 'approved', 'rejected', 'implemented'], 'transitions_to': 'rejected'}, 'implement': {'allowed_in_states': ['proposed', 'in_review', 'approved', 'rejected', 'implemented'], 'transitions_to': None}, 'close': {'allowed_in_states': ['proposed', 'in_review', 'approved', 'rejected', 'implemented'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['proposed', 'in_review', 'approved', 'rejected', 'implemented'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['organizational_unit', 'position_record', 'reporting_line'], 'borrowed_fields': ['current structure context from linked units or positions'], 'inferred_roles': ['case owner']}, 'actors': ['case owner'], 'action_actors': {'create': ['case owner'], 'submit': ['case owner'], 'review': ['case owner'], 'approve': ['case owner'], 'reject': ['case owner'], 'close': ['case owner'], 'archive': ['case owner']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

@@ -23,7 +23,20 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_engagement_survey",
+      "doc_id": "engagement_survey",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_behavior_issue_case",
+      "doc_id": "behavior_issue_case",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -31,7 +44,10 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "engagement_survey",
+      "behavior_issue_case"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -52,6 +68,35 @@
   "runtime_hints": {
     "doc_key": "culture_observation",
     "supports_related_lookup": true,
-    "supports_fetch_rules": true
+    "supports_fetch_rules": true,
+    "workflow_hints": {
+      "relation_context": {
+        "related_docs": [
+          "engagement_survey",
+          "behavior_issue_case"
+        ],
+        "borrowed_fields": [
+          "source unit or team context from linked records"
+        ],
+        "inferred_roles": [
+          "case owner"
+        ]
+      },
+      "actors": [
+        "case owner"
+      ],
+      "action_actors": {
+        "record": [
+          "case owner"
+        ],
+        "review": [
+          "case owner"
+        ],
+        "archive": [
+          "case owner"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

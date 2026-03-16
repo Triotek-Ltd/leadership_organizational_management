@@ -34,6 +34,18 @@
       "doc_id": "reporting_line",
       "lookup_mode": "multiple",
       "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_organizational_unit",
+      "doc_id": "organizational_unit",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_team_assignment",
+      "doc_id": "team_assignment",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
     }
   ],
   "fetch_rules": [],
@@ -44,7 +56,9 @@
   "relation_rules": {
     "parent_doc": null,
     "child_docs": [
-      "reporting_line"
+      "reporting_line",
+      "organizational_unit",
+      "team_assignment"
     ],
     "show_related_panel": true
   },
@@ -66,6 +80,7 @@
   "runtime_hints": {
     "doc_key": "position_record",
     "supports_related_lookup": true,
-    "supports_fetch_rules": true
+    "supports_fetch_rules": true,
+    "action_side_effects_file": "side_effects.json"
   }
 }

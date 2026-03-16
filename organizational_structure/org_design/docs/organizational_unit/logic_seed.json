@@ -52,7 +52,11 @@
     ],
     "field_purposes": {
       "workflow_state": "lifecycle_state",
-      "active_status": "status_flag"
+      "active_status": "status_flag",
+      "related_position_record": "relation_collection",
+      "related_reporting_line": "relation_collection",
+      "related_org_change_case": "relation_collection",
+      "related_team_record": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -84,7 +88,39 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "position_record",
+        "reporting_line",
+        "org_change_case",
+        "team_record"
+      ],
+      "borrowed_fields": [],
+      "inferred_roles": [
+        "case owner"
+      ]
+    },
+    "actors": [
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "case owner"
+      ],
+      "update": [
+        "case owner"
+      ],
+      "review": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "position_record",
     "reporting_line",

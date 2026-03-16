@@ -11,7 +11,7 @@ TERMINAL_STATES = ['closed', 'archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['planned', 'active'], 'transitions_to': None}, 'launch': {'allowed_in_states': ['planned', 'active'], 'transitions_to': None}, 'close': {'allowed_in_states': ['planned', 'active'], 'transitions_to': 'closed'}, 'review': {'allowed_in_states': ['planned', 'active'], 'transitions_to': None}, 'archive': {'allowed_in_states': ['planned', 'active'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['culture_observation', 'behavior_issue_case'], 'borrowed_fields': ['target units from organizational_unit where applicable'], 'inferred_roles': ['case owner']}, 'actors': ['case owner'], 'action_actors': {'create': ['case owner'], 'launch': ['case owner'], 'close': ['case owner'], 'review': ['case owner'], 'archive': ['case owner']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

@@ -1,8 +1,8 @@
 {
   "docs": [
     "delegation_record",
-    "team_checkin",
     "team_assignment",
+    "team_checkin",
     "team_record"
   ]
 }

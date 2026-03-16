@@ -53,7 +53,9 @@
     "field_purposes": {
       "workflow_state": "lifecycle_state",
       "reporting_line": "relation_collection",
-      "active_status": "status_flag"
+      "active_status": "status_flag",
+      "related_organizational_unit": "relation_collection",
+      "related_team_assignment": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -86,6 +88,8 @@
     }
   },
   "workflow_hints": {},
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "organizational_unit",
     "reporting_line",

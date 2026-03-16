@@ -54,7 +54,10 @@
     "field_purposes": {
       "workflow_state": "lifecycle_state",
       "posting_date": "posting_date",
-      "relationship_status": "status_flag"
+      "relationship_status": "status_flag",
+      "related_organizational_unit": "relation_collection",
+      "related_position_record": "relation_collection",
+      "related_org_change_case": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -85,7 +88,38 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "organizational_unit",
+        "position_record",
+        "org_change_case"
+      ],
+      "borrowed_fields": [
+        "unit",
+        "position context from linked records"
+      ],
+      "inferred_roles": [
+        "case owner"
+      ]
+    },
+    "actors": [
+      "case owner"
+    ],
+    "action_actors": {
+      "record": [
+        "case owner"
+      ],
+      "review": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "organizational_unit",
     "position_record",

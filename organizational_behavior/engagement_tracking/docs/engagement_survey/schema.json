@@ -357,6 +357,54 @@
         "filterable": true,
         "sortable": true
       }
+    },
+    {
+      "field_id": "related_culture_observation",
+      "label": "Related Culture Observation",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "culture_observation",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
+    },
+    {
+      "field_id": "related_behavior_issue_case",
+      "label": "Related Behavior Issue Case",
+      "type": "Table MultiSelect",
+      "required": false,
+      "read_only": false,
+      "default": null,
+      "unique": false,
+      "options": null,
+      "purpose": "relation_collection",
+      "linked_doc": "behavior_issue_case",
+      "depends_on": null,
+      "mandatory_depends_on": null,
+      "read_only_depends_on": null,
+      "fetch_from": null,
+      "allow_on_submit": false,
+      "indexed": false,
+      "ui": {
+        "visible": false,
+        "list_visible": false,
+        "filterable": false,
+        "sortable": false
+      }
     }
   ],
   "field_groups": {
@@ -381,7 +429,10 @@
       "survey_state",
       "response_summary"
     ],
-    "relations": [],
+    "relations": [
+      "related_culture_observation",
+      "related_behavior_issue_case"
+    ],
     "amounts": [
       "currency",
       "total_amount"
@@ -471,16 +522,24 @@
     {
       "role_id": "System Manager",
       "actions": [
-        "create",
-        "update",
         "view",
         "list",
-        "record",
+        "create",
+        "launch",
+        "close",
         "review",
-        "assign",
-        "track",
-        "monitor",
-        "confirm",
+        "archive"
+      ]
+    },
+    {
+      "role_id": "case owner",
+      "actions": [
+        "view",
+        "list",
+        "create",
+        "launch",
+        "close",
+        "review",
         "archive"
       ]
     }

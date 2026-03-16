@@ -52,7 +52,10 @@
       "workflow_state"
     ],
     "field_purposes": {
-      "workflow_state": "lifecycle_state"
+      "workflow_state": "lifecycle_state",
+      "related_leadership_framework": "relation_collection",
+      "related_delegation_record": "relation_collection",
+      "related_org_change_case": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -85,7 +88,43 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "leadership_framework",
+        "delegation_record",
+        "org_change_case"
+      ],
+      "borrowed_fields": [
+        "principle set from leadership_framework"
+      ],
+      "inferred_roles": [
+        "case owner"
+      ]
+    },
+    "actors": [
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "case owner"
+      ],
+      "update": [
+        "case owner"
+      ],
+      "review": [
+        "case owner"
+      ],
+      "approve": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "leadership_framework",
     "delegation_record",
