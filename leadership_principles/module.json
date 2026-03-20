@@ -4,5 +4,565 @@
   "app_id": "leadership_organizational_management",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Leadership Principles KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "leadership_principles",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Leadership Principles summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "leadership_principles",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Leadership Principles charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "leadership_principles",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "leadership_principles_trend_line",
+            "label": "Leadership Principles trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "leadership_principles_volume_column",
+            "label": "Leadership Principles volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "leadership_principles_distribution_donut",
+            "label": "Leadership Principles distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "decision_authority_record_trend_line",
+            "label": "Decision Authority Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "decision_authority_record_volume_column",
+            "label": "Decision Authority Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "decision_authority_record_distribution_donut",
+            "label": "Decision Authority Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "leadership_assessment_trend_line",
+            "label": "Leadership Assessment trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "leadership_assessment_volume_column",
+            "label": "Leadership Assessment volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "leadership_assessment_distribution_donut",
+            "label": "Leadership Assessment distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "leadership_framework_trend_line",
+            "label": "Leadership Framework trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "leadership_framework_volume_column",
+            "label": "Leadership Framework volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "leadership_framework_distribution_donut",
+            "label": "Leadership Framework distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Leadership Principles reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "leadership_principles",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "leadership_principles",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "leadership_principles",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "leadership_principles",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "leadership_principles",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Leadership Principles Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Leadership Principles Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Decision Authority Record Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Decision Authority Record Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "leadership_principles_trend_line",
+        "label": "Leadership Principles trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "leadership_principles_volume_column",
+        "label": "Leadership Principles volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "leadership_principles_distribution_donut",
+        "label": "Leadership Principles distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "decision_authority_record_trend_line",
+        "label": "Decision Authority Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "decision_authority_record_volume_column",
+        "label": "Decision Authority Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "decision_authority_record_distribution_donut",
+        "label": "Decision Authority Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "leadership_assessment_trend_line",
+        "label": "Leadership Assessment trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "leadership_assessment_volume_column",
+        "label": "Leadership Assessment volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "leadership_assessment_distribution_donut",
+        "label": "Leadership Assessment distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "leadership_framework_trend_line",
+        "label": "Leadership Framework trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "leadership_framework_volume_column",
+        "label": "Leadership Framework volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "leadership_framework_distribution_donut",
+        "label": "Leadership Framework distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "decision_authority_record",
+        "title": "Decision Authority Record",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "leadership_assessment",
+        "title": "Leadership Assessment",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "leadership_framework",
+        "title": "Leadership Framework",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "leadership_framework",
+      "delegation_record",
+      "org_change_case",
+      "decision_authority_record",
+      "leadership_assessment"
+    ],
+    "upstream_docs": [
+      "leadership_framework",
+      "delegation_record",
+      "org_change_case",
+      "decision_authority_record",
+      "leadership_assessment"
+    ],
+    "downstream_docs": [
+      "org_change_case",
+      "decision_authority_record"
+    ],
+    "actors": [
+      "case owner"
+    ],
+    "downstream_effects": [],
+    "emits_records": [
+      {
+        "action_id": "approve",
+        "target_doc": "org_change_case",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "confirm",
+        "target_doc": "decision_authority_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "approve",
+        "target_doc": "decision_authority_record",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "leadership_framework",
+      "delegation_record",
+      "org_change_case",
+      "decision_authority_record",
+      "leadership_assessment"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "decision_authority_record",
+        "target_doc": "leadership_framework",
+        "relation": "references"
+      },
+      {
+        "source_doc": "decision_authority_record",
+        "target_doc": "delegation_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "decision_authority_record",
+        "target_doc": "org_change_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "decision_authority_record",
+        "target_doc": "org_change_case",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "leadership_assessment",
+        "target_doc": "leadership_framework",
+        "relation": "references"
+      },
+      {
+        "source_doc": "leadership_assessment",
+        "target_doc": "decision_authority_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "leadership_assessment",
+        "target_doc": "decision_authority_record",
+        "relation": "create_record",
+        "action_id": "confirm"
+      },
+      {
+        "source_doc": "leadership_framework",
+        "target_doc": "decision_authority_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "leadership_framework",
+        "target_doc": "leadership_assessment",
+        "relation": "references"
+      },
+      {
+        "source_doc": "leadership_framework",
+        "target_doc": "decision_authority_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "leadership_framework",
+          "kind": "doc"
+        },
+        {
+          "id": "delegation_record",
+          "kind": "doc"
+        },
+        {
+          "id": "org_change_case",
+          "kind": "doc"
+        },
+        {
+          "id": "decision_authority_record",
+          "kind": "doc"
+        },
+        {
+          "id": "leadership_assessment",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "decision_authority_record",
+          "target_doc": "leadership_framework",
+          "relation": "references"
+        },
+        {
+          "source_doc": "decision_authority_record",
+          "target_doc": "delegation_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "decision_authority_record",
+          "target_doc": "org_change_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "decision_authority_record",
+          "target_doc": "org_change_case",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "leadership_assessment",
+          "target_doc": "leadership_framework",
+          "relation": "references"
+        },
+        {
+          "source_doc": "leadership_assessment",
+          "target_doc": "decision_authority_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "leadership_assessment",
+          "target_doc": "decision_authority_record",
+          "relation": "create_record",
+          "action_id": "confirm"
+        },
+        {
+          "source_doc": "leadership_framework",
+          "target_doc": "decision_authority_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "leadership_framework",
+          "target_doc": "leadership_assessment",
+          "relation": "references"
+        },
+        {
+          "source_doc": "leadership_framework",
+          "target_doc": "decision_authority_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

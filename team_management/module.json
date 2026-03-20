@@ -4,5 +4,657 @@
   "app_id": "leadership_organizational_management",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Team Management KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "team_management",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Team Management summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "team_management",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Team Management charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "team_management",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "team_management_trend_line",
+            "label": "Team Management trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "team_management_volume_column",
+            "label": "Team Management volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "team_management_distribution_donut",
+            "label": "Team Management distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "delegation_record_trend_line",
+            "label": "Delegation Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "delegation_record_volume_column",
+            "label": "Delegation Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "delegation_record_distribution_donut",
+            "label": "Delegation Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "team_checkin_trend_line",
+            "label": "Team Checkin trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "team_checkin_volume_column",
+            "label": "Team Checkin volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "team_checkin_distribution_donut",
+            "label": "Team Checkin distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "team_assignment_trend_line",
+            "label": "Team Assignment trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "team_assignment_volume_column",
+            "label": "Team Assignment volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "team_assignment_distribution_donut",
+            "label": "Team Assignment distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "team_record_trend_line",
+            "label": "Team Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "team_record_volume_column",
+            "label": "Team Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "team_record_distribution_donut",
+            "label": "Team Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Team Management reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "team_management",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "team_management",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "team_management",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "team_management",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "team_management",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Team Management Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Team Management Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Delegation Record Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Delegation Record Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "team_management_trend_line",
+        "label": "Team Management trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "team_management_volume_column",
+        "label": "Team Management volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "team_management_distribution_donut",
+        "label": "Team Management distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "delegation_record_trend_line",
+        "label": "Delegation Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "delegation_record_volume_column",
+        "label": "Delegation Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "delegation_record_distribution_donut",
+        "label": "Delegation Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "team_checkin_trend_line",
+        "label": "Team Checkin trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "team_checkin_volume_column",
+        "label": "Team Checkin volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "team_checkin_distribution_donut",
+        "label": "Team Checkin distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "team_assignment_trend_line",
+        "label": "Team Assignment trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "team_assignment_volume_column",
+        "label": "Team Assignment volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "team_assignment_distribution_donut",
+        "label": "Team Assignment distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "team_record_trend_line",
+        "label": "Team Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "team_record_volume_column",
+        "label": "Team Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "team_record_distribution_donut",
+        "label": "Team Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "delegation_record",
+        "title": "Delegation Record",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "team_checkin",
+        "title": "Team Checkin",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "team_assignment",
+        "title": "Team Assignment",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "team_record",
+        "title": "Team Record",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "decision_authority_record",
+      "team_assignment",
+      "team_record",
+      "management_action_item",
+      "position_record",
+      "delegation_record",
+      "organizational_unit",
+      "team_checkin"
+    ],
+    "upstream_docs": [
+      "decision_authority_record",
+      "team_assignment",
+      "team_record",
+      "management_action_item",
+      "position_record",
+      "delegation_record",
+      "organizational_unit",
+      "team_checkin"
+    ],
+    "downstream_docs": [
+      "decision_authority_record",
+      "team_record"
+    ],
+    "actors": [],
+    "downstream_effects": [],
+    "emits_records": [
+      {
+        "action_id": "approve",
+        "target_doc": "decision_authority_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "confirm",
+        "target_doc": "team_record",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "decision_authority_record",
+      "team_assignment",
+      "team_record",
+      "management_action_item",
+      "position_record",
+      "delegation_record",
+      "organizational_unit",
+      "team_checkin"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "delegation_record",
+        "target_doc": "decision_authority_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "delegation_record",
+        "target_doc": "team_assignment",
+        "relation": "references"
+      },
+      {
+        "source_doc": "delegation_record",
+        "target_doc": "decision_authority_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "team_checkin",
+        "target_doc": "team_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_checkin",
+        "target_doc": "management_action_item",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_assignment",
+        "target_doc": "team_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_assignment",
+        "target_doc": "position_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_assignment",
+        "target_doc": "delegation_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_assignment",
+        "target_doc": "team_record",
+        "relation": "create_record",
+        "action_id": "confirm"
+      },
+      {
+        "source_doc": "team_record",
+        "target_doc": "organizational_unit",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_record",
+        "target_doc": "team_assignment",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_record",
+        "target_doc": "team_checkin",
+        "relation": "references"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "decision_authority_record",
+          "kind": "doc"
+        },
+        {
+          "id": "team_assignment",
+          "kind": "doc"
+        },
+        {
+          "id": "team_record",
+          "kind": "doc"
+        },
+        {
+          "id": "management_action_item",
+          "kind": "doc"
+        },
+        {
+          "id": "position_record",
+          "kind": "doc"
+        },
+        {
+          "id": "delegation_record",
+          "kind": "doc"
+        },
+        {
+          "id": "organizational_unit",
+          "kind": "doc"
+        },
+        {
+          "id": "team_checkin",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "delegation_record",
+          "target_doc": "decision_authority_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "delegation_record",
+          "target_doc": "team_assignment",
+          "relation": "references"
+        },
+        {
+          "source_doc": "delegation_record",
+          "target_doc": "decision_authority_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "team_checkin",
+          "target_doc": "team_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_checkin",
+          "target_doc": "management_action_item",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_assignment",
+          "target_doc": "team_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_assignment",
+          "target_doc": "position_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_assignment",
+          "target_doc": "delegation_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_assignment",
+          "target_doc": "team_record",
+          "relation": "create_record",
+          "action_id": "confirm"
+        },
+        {
+          "source_doc": "team_record",
+          "target_doc": "organizational_unit",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_record",
+          "target_doc": "team_assignment",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_record",
+          "target_doc": "team_checkin",
+          "relation": "references"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

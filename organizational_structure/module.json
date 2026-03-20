@@ -4,5 +4,657 @@
   "app_id": "leadership_organizational_management",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Organizational Structure KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "organizational_structure",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Organizational Structure summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "organizational_structure",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Organizational Structure charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "organizational_structure",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "organizational_structure_trend_line",
+            "label": "Organizational Structure trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "organizational_structure_volume_column",
+            "label": "Organizational Structure volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "organizational_structure_distribution_donut",
+            "label": "Organizational Structure distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "organizational_unit_trend_line",
+            "label": "Organizational Unit trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "organizational_unit_volume_column",
+            "label": "Organizational Unit volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "organizational_unit_distribution_donut",
+            "label": "Organizational Unit distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "position_record_trend_line",
+            "label": "Position Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "position_record_volume_column",
+            "label": "Position Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "position_record_distribution_donut",
+            "label": "Position Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "org_change_case_trend_line",
+            "label": "Org Change Case trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "org_change_case_volume_column",
+            "label": "Org Change Case volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "org_change_case_distribution_donut",
+            "label": "Org Change Case distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "reporting_line_trend_line",
+            "label": "Reporting Line trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "reporting_line_volume_column",
+            "label": "Reporting Line volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "reporting_line_distribution_donut",
+            "label": "Reporting Line distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Organizational Structure reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "organizational_structure",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "organizational_structure",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "organizational_structure",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "organizational_structure",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "organizational_structure",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Organizational Structure Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Organizational Structure Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Organizational Unit Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Organizational Unit Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "organizational_structure_trend_line",
+        "label": "Organizational Structure trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "organizational_structure_volume_column",
+        "label": "Organizational Structure volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "organizational_structure_distribution_donut",
+        "label": "Organizational Structure distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "organizational_unit_trend_line",
+        "label": "Organizational Unit trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "organizational_unit_volume_column",
+        "label": "Organizational Unit volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "organizational_unit_distribution_donut",
+        "label": "Organizational Unit distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "position_record_trend_line",
+        "label": "Position Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "position_record_volume_column",
+        "label": "Position Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "position_record_distribution_donut",
+        "label": "Position Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "org_change_case_trend_line",
+        "label": "Org Change Case trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "org_change_case_volume_column",
+        "label": "Org Change Case volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "org_change_case_distribution_donut",
+        "label": "Org Change Case distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "reporting_line_trend_line",
+        "label": "Reporting Line trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "reporting_line_volume_column",
+        "label": "Reporting Line volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "reporting_line_distribution_donut",
+        "label": "Reporting Line distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "organizational_unit",
+        "title": "Organizational Unit",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "position_record",
+        "title": "Position Record",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "org_change_case",
+        "title": "Org Change Case",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "reporting_line",
+        "title": "Reporting Line",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "position_record",
+      "reporting_line",
+      "org_change_case",
+      "team_record",
+      "organizational_unit",
+      "team_assignment"
+    ],
+    "upstream_docs": [
+      "position_record",
+      "reporting_line",
+      "org_change_case",
+      "team_record",
+      "organizational_unit",
+      "team_assignment"
+    ],
+    "downstream_docs": [
+      "position_record"
+    ],
+    "actors": [
+      "case owner"
+    ],
+    "downstream_effects": [],
+    "emits_records": [
+      {
+        "action_id": "approve",
+        "target_doc": "position_record",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "position_record",
+      "reporting_line",
+      "org_change_case",
+      "team_record",
+      "organizational_unit",
+      "team_assignment"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "organizational_unit",
+        "target_doc": "position_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "organizational_unit",
+        "target_doc": "reporting_line",
+        "relation": "references"
+      },
+      {
+        "source_doc": "organizational_unit",
+        "target_doc": "org_change_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "organizational_unit",
+        "target_doc": "team_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "position_record",
+        "target_doc": "organizational_unit",
+        "relation": "references"
+      },
+      {
+        "source_doc": "position_record",
+        "target_doc": "reporting_line",
+        "relation": "references"
+      },
+      {
+        "source_doc": "position_record",
+        "target_doc": "team_assignment",
+        "relation": "references"
+      },
+      {
+        "source_doc": "org_change_case",
+        "target_doc": "organizational_unit",
+        "relation": "references"
+      },
+      {
+        "source_doc": "org_change_case",
+        "target_doc": "position_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "org_change_case",
+        "target_doc": "reporting_line",
+        "relation": "references"
+      },
+      {
+        "source_doc": "org_change_case",
+        "target_doc": "position_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "reporting_line",
+        "target_doc": "organizational_unit",
+        "relation": "references"
+      },
+      {
+        "source_doc": "reporting_line",
+        "target_doc": "position_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "reporting_line",
+        "target_doc": "org_change_case",
+        "relation": "references"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "position_record",
+          "kind": "doc"
+        },
+        {
+          "id": "reporting_line",
+          "kind": "doc"
+        },
+        {
+          "id": "org_change_case",
+          "kind": "doc"
+        },
+        {
+          "id": "team_record",
+          "kind": "doc"
+        },
+        {
+          "id": "organizational_unit",
+          "kind": "doc"
+        },
+        {
+          "id": "team_assignment",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "organizational_unit",
+          "target_doc": "position_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "organizational_unit",
+          "target_doc": "reporting_line",
+          "relation": "references"
+        },
+        {
+          "source_doc": "organizational_unit",
+          "target_doc": "org_change_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "organizational_unit",
+          "target_doc": "team_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "position_record",
+          "target_doc": "organizational_unit",
+          "relation": "references"
+        },
+        {
+          "source_doc": "position_record",
+          "target_doc": "reporting_line",
+          "relation": "references"
+        },
+        {
+          "source_doc": "position_record",
+          "target_doc": "team_assignment",
+          "relation": "references"
+        },
+        {
+          "source_doc": "org_change_case",
+          "target_doc": "organizational_unit",
+          "relation": "references"
+        },
+        {
+          "source_doc": "org_change_case",
+          "target_doc": "position_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "org_change_case",
+          "target_doc": "reporting_line",
+          "relation": "references"
+        },
+        {
+          "source_doc": "org_change_case",
+          "target_doc": "position_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "reporting_line",
+          "target_doc": "organizational_unit",
+          "relation": "references"
+        },
+        {
+          "source_doc": "reporting_line",
+          "target_doc": "position_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "reporting_line",
+          "target_doc": "org_change_case",
+          "relation": "references"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

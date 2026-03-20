@@ -8,5 +8,2292 @@
     "id": "CUSTOM-PROPRIETARY",
     "type": "proprietary_custom",
     "terms_ref": "LICENSE"
+  },
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "app",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "modules",
+      "flatten_submodules_in_ui": false
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "My Plug App KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "app",
+          "entity_id": "leadership_organizational_management",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "My Plug App summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "app",
+          "entity_id": "leadership_organizational_management",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "My Plug App charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "app",
+          "entity_id": "leadership_organizational_management",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "leadership_organizational_management_trend_line",
+            "label": "My Plug App trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "leadership_organizational_management_volume_column",
+            "label": "My Plug App volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "leadership_organizational_management_distribution_donut",
+            "label": "My Plug App distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "change_management_trend_line",
+            "label": "Change Management trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "change_management_volume_column",
+            "label": "Change Management volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "change_management_distribution_donut",
+            "label": "Change Management distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "adoption_status_report_trend_line",
+            "label": "Adoption Status Report trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "adoption_status_report_volume_column",
+            "label": "Adoption Status Report volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "adoption_status_report_distribution_donut",
+            "label": "Adoption Status Report distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "change_communication_trend_line",
+            "label": "Change Communication trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "change_communication_volume_column",
+            "label": "Change Communication volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "change_communication_distribution_donut",
+            "label": "Change Communication distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "change_initiative_trend_line",
+            "label": "Change Initiative trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "change_initiative_volume_column",
+            "label": "Change Initiative volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "change_initiative_distribution_donut",
+            "label": "Change Initiative distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "stakeholder_impact_record_trend_line",
+            "label": "Stakeholder Impact Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "stakeholder_impact_record_volume_column",
+            "label": "Stakeholder Impact Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "stakeholder_impact_record_distribution_donut",
+            "label": "Stakeholder Impact Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "leadership_principles_trend_line",
+            "label": "Leadership Principles trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "leadership_principles_volume_column",
+            "label": "Leadership Principles volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "leadership_principles_distribution_donut",
+            "label": "Leadership Principles distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "decision_authority_record_trend_line",
+            "label": "Decision Authority Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "decision_authority_record_volume_column",
+            "label": "Decision Authority Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "decision_authority_record_distribution_donut",
+            "label": "Decision Authority Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "leadership_assessment_trend_line",
+            "label": "Leadership Assessment trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "leadership_assessment_volume_column",
+            "label": "Leadership Assessment volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "leadership_assessment_distribution_donut",
+            "label": "Leadership Assessment distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "leadership_framework_trend_line",
+            "label": "Leadership Framework trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "leadership_framework_volume_column",
+            "label": "Leadership Framework volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "leadership_framework_distribution_donut",
+            "label": "Leadership Framework distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "organizational_behavior_trend_line",
+            "label": "Organizational Behavior trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "organizational_behavior_volume_column",
+            "label": "Organizational Behavior volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "organizational_behavior_distribution_donut",
+            "label": "Organizational Behavior distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "behavior_issue_case_trend_line",
+            "label": "Behavior Issue Case trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "behavior_issue_case_volume_column",
+            "label": "Behavior Issue Case volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "behavior_issue_case_distribution_donut",
+            "label": "Behavior Issue Case distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "culture_observation_trend_line",
+            "label": "Culture Observation trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "culture_observation_volume_column",
+            "label": "Culture Observation volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "culture_observation_distribution_donut",
+            "label": "Culture Observation distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "engagement_survey_trend_line",
+            "label": "Engagement Survey trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "engagement_survey_volume_column",
+            "label": "Engagement Survey volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "engagement_survey_distribution_donut",
+            "label": "Engagement Survey distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "organizational_structure_trend_line",
+            "label": "Organizational Structure trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "organizational_structure_volume_column",
+            "label": "Organizational Structure volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "organizational_structure_distribution_donut",
+            "label": "Organizational Structure distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "organizational_unit_trend_line",
+            "label": "Organizational Unit trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "organizational_unit_volume_column",
+            "label": "Organizational Unit volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "organizational_unit_distribution_donut",
+            "label": "Organizational Unit distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "position_record_trend_line",
+            "label": "Position Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "position_record_volume_column",
+            "label": "Position Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "position_record_distribution_donut",
+            "label": "Position Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "org_change_case_trend_line",
+            "label": "Org Change Case trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "org_change_case_volume_column",
+            "label": "Org Change Case volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "org_change_case_distribution_donut",
+            "label": "Org Change Case distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "reporting_line_trend_line",
+            "label": "Reporting Line trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "reporting_line_volume_column",
+            "label": "Reporting Line volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "reporting_line_distribution_donut",
+            "label": "Reporting Line distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "team_management_trend_line",
+            "label": "Team Management trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "team_management_volume_column",
+            "label": "Team Management volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "team_management_distribution_donut",
+            "label": "Team Management distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "delegation_record_trend_line",
+            "label": "Delegation Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "delegation_record_volume_column",
+            "label": "Delegation Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "delegation_record_distribution_donut",
+            "label": "Delegation Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "team_checkin_trend_line",
+            "label": "Team Checkin trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "team_checkin_volume_column",
+            "label": "Team Checkin volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "team_checkin_distribution_donut",
+            "label": "Team Checkin distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "team_assignment_trend_line",
+            "label": "Team Assignment trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "team_assignment_volume_column",
+            "label": "Team Assignment volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "team_assignment_distribution_donut",
+            "label": "Team Assignment distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "team_record_trend_line",
+            "label": "Team Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "team_record_volume_column",
+            "label": "Team Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "team_record_distribution_donut",
+            "label": "Team Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "My Plug App reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "app",
+          "entity_id": "leadership_organizational_management",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "app",
+        "entity_id": "leadership_organizational_management",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "app",
+        "entity_id": "leadership_organizational_management",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "app",
+        "entity_id": "leadership_organizational_management",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "app",
+        "entity_id": "leadership_organizational_management",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "My Plug App Overview",
+        "report_type": "dashboard_summary",
+        "surface": "app"
+      },
+      {
+        "id": "trend_report",
+        "label": "My Plug App Trends",
+        "report_type": "trend_analysis",
+        "surface": "app"
+      },
+      {
+        "id": "summary_report",
+        "label": "Adoption Status Report Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Adoption Status Report Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "leadership_organizational_management_trend_line",
+        "label": "My Plug App trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "leadership_organizational_management_volume_column",
+        "label": "My Plug App volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "leadership_organizational_management_distribution_donut",
+        "label": "My Plug App distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "change_management_trend_line",
+        "label": "Change Management trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "change_management_volume_column",
+        "label": "Change Management volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "change_management_distribution_donut",
+        "label": "Change Management distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "adoption_status_report_trend_line",
+        "label": "Adoption Status Report trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "adoption_status_report_volume_column",
+        "label": "Adoption Status Report volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "adoption_status_report_distribution_donut",
+        "label": "Adoption Status Report distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "change_communication_trend_line",
+        "label": "Change Communication trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "change_communication_volume_column",
+        "label": "Change Communication volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "change_communication_distribution_donut",
+        "label": "Change Communication distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "change_initiative_trend_line",
+        "label": "Change Initiative trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "change_initiative_volume_column",
+        "label": "Change Initiative volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "change_initiative_distribution_donut",
+        "label": "Change Initiative distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "stakeholder_impact_record_trend_line",
+        "label": "Stakeholder Impact Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "stakeholder_impact_record_volume_column",
+        "label": "Stakeholder Impact Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "stakeholder_impact_record_distribution_donut",
+        "label": "Stakeholder Impact Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "leadership_principles_trend_line",
+        "label": "Leadership Principles trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "leadership_principles_volume_column",
+        "label": "Leadership Principles volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "leadership_principles_distribution_donut",
+        "label": "Leadership Principles distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "decision_authority_record_trend_line",
+        "label": "Decision Authority Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "decision_authority_record_volume_column",
+        "label": "Decision Authority Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "decision_authority_record_distribution_donut",
+        "label": "Decision Authority Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "leadership_assessment_trend_line",
+        "label": "Leadership Assessment trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "leadership_assessment_volume_column",
+        "label": "Leadership Assessment volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "leadership_assessment_distribution_donut",
+        "label": "Leadership Assessment distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "leadership_framework_trend_line",
+        "label": "Leadership Framework trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "leadership_framework_volume_column",
+        "label": "Leadership Framework volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "leadership_framework_distribution_donut",
+        "label": "Leadership Framework distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "organizational_behavior_trend_line",
+        "label": "Organizational Behavior trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "organizational_behavior_volume_column",
+        "label": "Organizational Behavior volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "organizational_behavior_distribution_donut",
+        "label": "Organizational Behavior distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "behavior_issue_case_trend_line",
+        "label": "Behavior Issue Case trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "behavior_issue_case_volume_column",
+        "label": "Behavior Issue Case volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "behavior_issue_case_distribution_donut",
+        "label": "Behavior Issue Case distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "culture_observation_trend_line",
+        "label": "Culture Observation trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "culture_observation_volume_column",
+        "label": "Culture Observation volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "culture_observation_distribution_donut",
+        "label": "Culture Observation distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "engagement_survey_trend_line",
+        "label": "Engagement Survey trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "engagement_survey_volume_column",
+        "label": "Engagement Survey volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "engagement_survey_distribution_donut",
+        "label": "Engagement Survey distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "organizational_structure_trend_line",
+        "label": "Organizational Structure trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "organizational_structure_volume_column",
+        "label": "Organizational Structure volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "organizational_structure_distribution_donut",
+        "label": "Organizational Structure distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "organizational_unit_trend_line",
+        "label": "Organizational Unit trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "organizational_unit_volume_column",
+        "label": "Organizational Unit volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "organizational_unit_distribution_donut",
+        "label": "Organizational Unit distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "position_record_trend_line",
+        "label": "Position Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "position_record_volume_column",
+        "label": "Position Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "position_record_distribution_donut",
+        "label": "Position Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "org_change_case_trend_line",
+        "label": "Org Change Case trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "org_change_case_volume_column",
+        "label": "Org Change Case volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "org_change_case_distribution_donut",
+        "label": "Org Change Case distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "reporting_line_trend_line",
+        "label": "Reporting Line trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "reporting_line_volume_column",
+        "label": "Reporting Line volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "reporting_line_distribution_donut",
+        "label": "Reporting Line distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "team_management_trend_line",
+        "label": "Team Management trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "team_management_volume_column",
+        "label": "Team Management volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "team_management_distribution_donut",
+        "label": "Team Management distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "delegation_record_trend_line",
+        "label": "Delegation Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "delegation_record_volume_column",
+        "label": "Delegation Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "delegation_record_distribution_donut",
+        "label": "Delegation Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "team_checkin_trend_line",
+        "label": "Team Checkin trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "team_checkin_volume_column",
+        "label": "Team Checkin volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "team_checkin_distribution_donut",
+        "label": "Team Checkin distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "team_assignment_trend_line",
+        "label": "Team Assignment trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "team_assignment_volume_column",
+        "label": "Team Assignment volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "team_assignment_distribution_donut",
+        "label": "Team Assignment distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "team_record_trend_line",
+        "label": "Team Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "team_record_volume_column",
+        "label": "Team Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "team_record_distribution_donut",
+        "label": "Team Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "change_management",
+        "title": "Change Management",
+        "surface": "module",
+        "source_docs": []
+      },
+      {
+        "id": "leadership_principles",
+        "title": "Leadership Principles",
+        "surface": "module",
+        "source_docs": []
+      },
+      {
+        "id": "organizational_behavior",
+        "title": "Organizational Behavior",
+        "surface": "module",
+        "source_docs": []
+      },
+      {
+        "id": "organizational_structure",
+        "title": "Organizational Structure",
+        "surface": "module",
+        "source_docs": []
+      },
+      {
+        "id": "team_management",
+        "title": "Team Management",
+        "surface": "module",
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "change_initiative",
+      "change_communication",
+      "behavior_issue_case",
+      "stakeholder_impact_record",
+      "adoption_status_report",
+      "leadership_framework",
+      "delegation_record",
+      "org_change_case",
+      "decision_authority_record",
+      "leadership_assessment",
+      "culture_observation",
+      "engagement_survey",
+      "position_record",
+      "reporting_line",
+      "team_record",
+      "organizational_unit",
+      "team_assignment",
+      "management_action_item",
+      "team_checkin"
+    ],
+    "upstream_docs": [
+      "change_initiative",
+      "change_communication",
+      "behavior_issue_case",
+      "stakeholder_impact_record",
+      "adoption_status_report",
+      "leadership_framework",
+      "delegation_record",
+      "org_change_case",
+      "decision_authority_record",
+      "leadership_assessment",
+      "culture_observation",
+      "engagement_survey",
+      "position_record",
+      "reporting_line",
+      "team_record",
+      "organizational_unit",
+      "team_assignment",
+      "management_action_item",
+      "team_checkin"
+    ],
+    "downstream_docs": [
+      "stakeholder_impact_record",
+      "org_change_case",
+      "decision_authority_record",
+      "behavior_issue_case",
+      "position_record",
+      "team_record"
+    ],
+    "actors": [
+      "case owner"
+    ],
+    "downstream_effects": [],
+    "emits_records": [
+      {
+        "action_id": "approve",
+        "target_doc": "stakeholder_impact_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "activate",
+        "target_doc": "stakeholder_impact_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "approve",
+        "target_doc": "org_change_case",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "confirm",
+        "target_doc": "decision_authority_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "approve",
+        "target_doc": "decision_authority_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "close",
+        "target_doc": "behavior_issue_case",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "approve",
+        "target_doc": "position_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "confirm",
+        "target_doc": "team_record",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "change_initiative",
+      "change_communication",
+      "behavior_issue_case",
+      "stakeholder_impact_record",
+      "adoption_status_report",
+      "leadership_framework",
+      "delegation_record",
+      "org_change_case",
+      "decision_authority_record",
+      "leadership_assessment",
+      "culture_observation",
+      "engagement_survey",
+      "position_record",
+      "reporting_line",
+      "team_record",
+      "organizational_unit",
+      "team_assignment",
+      "management_action_item",
+      "team_checkin"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "adoption_status_report",
+        "target_doc": "change_initiative",
+        "relation": "references"
+      },
+      {
+        "source_doc": "adoption_status_report",
+        "target_doc": "change_communication",
+        "relation": "references"
+      },
+      {
+        "source_doc": "adoption_status_report",
+        "target_doc": "behavior_issue_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_communication",
+        "target_doc": "change_initiative",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_communication",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_communication",
+        "target_doc": "adoption_status_report",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_communication",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "change_communication",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "adoption_status_report",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "create_record",
+        "action_id": "activate"
+      },
+      {
+        "source_doc": "stakeholder_impact_record",
+        "target_doc": "change_initiative",
+        "relation": "references"
+      },
+      {
+        "source_doc": "stakeholder_impact_record",
+        "target_doc": "change_communication",
+        "relation": "references"
+      },
+      {
+        "source_doc": "decision_authority_record",
+        "target_doc": "leadership_framework",
+        "relation": "references"
+      },
+      {
+        "source_doc": "decision_authority_record",
+        "target_doc": "delegation_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "decision_authority_record",
+        "target_doc": "org_change_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "decision_authority_record",
+        "target_doc": "org_change_case",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "leadership_assessment",
+        "target_doc": "leadership_framework",
+        "relation": "references"
+      },
+      {
+        "source_doc": "leadership_assessment",
+        "target_doc": "decision_authority_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "leadership_assessment",
+        "target_doc": "decision_authority_record",
+        "relation": "create_record",
+        "action_id": "confirm"
+      },
+      {
+        "source_doc": "leadership_framework",
+        "target_doc": "decision_authority_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "leadership_framework",
+        "target_doc": "leadership_assessment",
+        "relation": "references"
+      },
+      {
+        "source_doc": "leadership_framework",
+        "target_doc": "decision_authority_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "behavior_issue_case",
+        "target_doc": "culture_observation",
+        "relation": "references"
+      },
+      {
+        "source_doc": "behavior_issue_case",
+        "target_doc": "engagement_survey",
+        "relation": "references"
+      },
+      {
+        "source_doc": "culture_observation",
+        "target_doc": "engagement_survey",
+        "relation": "references"
+      },
+      {
+        "source_doc": "culture_observation",
+        "target_doc": "behavior_issue_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "engagement_survey",
+        "target_doc": "culture_observation",
+        "relation": "references"
+      },
+      {
+        "source_doc": "engagement_survey",
+        "target_doc": "behavior_issue_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "engagement_survey",
+        "target_doc": "behavior_issue_case",
+        "relation": "create_record",
+        "action_id": "close"
+      },
+      {
+        "source_doc": "organizational_unit",
+        "target_doc": "position_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "organizational_unit",
+        "target_doc": "reporting_line",
+        "relation": "references"
+      },
+      {
+        "source_doc": "organizational_unit",
+        "target_doc": "org_change_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "organizational_unit",
+        "target_doc": "team_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "position_record",
+        "target_doc": "organizational_unit",
+        "relation": "references"
+      },
+      {
+        "source_doc": "position_record",
+        "target_doc": "reporting_line",
+        "relation": "references"
+      },
+      {
+        "source_doc": "position_record",
+        "target_doc": "team_assignment",
+        "relation": "references"
+      },
+      {
+        "source_doc": "org_change_case",
+        "target_doc": "organizational_unit",
+        "relation": "references"
+      },
+      {
+        "source_doc": "org_change_case",
+        "target_doc": "position_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "org_change_case",
+        "target_doc": "reporting_line",
+        "relation": "references"
+      },
+      {
+        "source_doc": "org_change_case",
+        "target_doc": "position_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "reporting_line",
+        "target_doc": "organizational_unit",
+        "relation": "references"
+      },
+      {
+        "source_doc": "reporting_line",
+        "target_doc": "position_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "reporting_line",
+        "target_doc": "org_change_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "delegation_record",
+        "target_doc": "decision_authority_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "delegation_record",
+        "target_doc": "team_assignment",
+        "relation": "references"
+      },
+      {
+        "source_doc": "delegation_record",
+        "target_doc": "decision_authority_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "team_checkin",
+        "target_doc": "team_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_checkin",
+        "target_doc": "management_action_item",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_assignment",
+        "target_doc": "team_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_assignment",
+        "target_doc": "position_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_assignment",
+        "target_doc": "delegation_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_assignment",
+        "target_doc": "team_record",
+        "relation": "create_record",
+        "action_id": "confirm"
+      },
+      {
+        "source_doc": "team_record",
+        "target_doc": "organizational_unit",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_record",
+        "target_doc": "team_assignment",
+        "relation": "references"
+      },
+      {
+        "source_doc": "team_record",
+        "target_doc": "team_checkin",
+        "relation": "references"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "change_management",
+          "kind": "module",
+          "title": "Change Management"
+        },
+        {
+          "id": "leadership_principles",
+          "kind": "module",
+          "title": "Leadership Principles"
+        },
+        {
+          "id": "organizational_behavior",
+          "kind": "module",
+          "title": "Organizational Behavior"
+        },
+        {
+          "id": "organizational_structure",
+          "kind": "module",
+          "title": "Organizational Structure"
+        },
+        {
+          "id": "team_management",
+          "kind": "module",
+          "title": "Team Management"
+        },
+        {
+          "id": "change_initiative",
+          "kind": "doc"
+        },
+        {
+          "id": "change_communication",
+          "kind": "doc"
+        },
+        {
+          "id": "behavior_issue_case",
+          "kind": "doc"
+        },
+        {
+          "id": "stakeholder_impact_record",
+          "kind": "doc"
+        },
+        {
+          "id": "adoption_status_report",
+          "kind": "doc"
+        },
+        {
+          "id": "leadership_framework",
+          "kind": "doc"
+        },
+        {
+          "id": "delegation_record",
+          "kind": "doc"
+        },
+        {
+          "id": "org_change_case",
+          "kind": "doc"
+        },
+        {
+          "id": "decision_authority_record",
+          "kind": "doc"
+        },
+        {
+          "id": "leadership_assessment",
+          "kind": "doc"
+        },
+        {
+          "id": "culture_observation",
+          "kind": "doc"
+        },
+        {
+          "id": "engagement_survey",
+          "kind": "doc"
+        },
+        {
+          "id": "position_record",
+          "kind": "doc"
+        },
+        {
+          "id": "reporting_line",
+          "kind": "doc"
+        },
+        {
+          "id": "team_record",
+          "kind": "doc"
+        },
+        {
+          "id": "organizational_unit",
+          "kind": "doc"
+        },
+        {
+          "id": "team_assignment",
+          "kind": "doc"
+        },
+        {
+          "id": "management_action_item",
+          "kind": "doc"
+        },
+        {
+          "id": "team_checkin",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "adoption_status_report",
+          "target_doc": "change_initiative",
+          "relation": "references"
+        },
+        {
+          "source_doc": "adoption_status_report",
+          "target_doc": "change_communication",
+          "relation": "references"
+        },
+        {
+          "source_doc": "adoption_status_report",
+          "target_doc": "behavior_issue_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_communication",
+          "target_doc": "change_initiative",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_communication",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_communication",
+          "target_doc": "adoption_status_report",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_communication",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "change_communication",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "adoption_status_report",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "create_record",
+          "action_id": "activate"
+        },
+        {
+          "source_doc": "stakeholder_impact_record",
+          "target_doc": "change_initiative",
+          "relation": "references"
+        },
+        {
+          "source_doc": "stakeholder_impact_record",
+          "target_doc": "change_communication",
+          "relation": "references"
+        },
+        {
+          "source_doc": "decision_authority_record",
+          "target_doc": "leadership_framework",
+          "relation": "references"
+        },
+        {
+          "source_doc": "decision_authority_record",
+          "target_doc": "delegation_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "decision_authority_record",
+          "target_doc": "org_change_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "decision_authority_record",
+          "target_doc": "org_change_case",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "leadership_assessment",
+          "target_doc": "leadership_framework",
+          "relation": "references"
+        },
+        {
+          "source_doc": "leadership_assessment",
+          "target_doc": "decision_authority_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "leadership_assessment",
+          "target_doc": "decision_authority_record",
+          "relation": "create_record",
+          "action_id": "confirm"
+        },
+        {
+          "source_doc": "leadership_framework",
+          "target_doc": "decision_authority_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "leadership_framework",
+          "target_doc": "leadership_assessment",
+          "relation": "references"
+        },
+        {
+          "source_doc": "leadership_framework",
+          "target_doc": "decision_authority_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "behavior_issue_case",
+          "target_doc": "culture_observation",
+          "relation": "references"
+        },
+        {
+          "source_doc": "behavior_issue_case",
+          "target_doc": "engagement_survey",
+          "relation": "references"
+        },
+        {
+          "source_doc": "culture_observation",
+          "target_doc": "engagement_survey",
+          "relation": "references"
+        },
+        {
+          "source_doc": "culture_observation",
+          "target_doc": "behavior_issue_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "engagement_survey",
+          "target_doc": "culture_observation",
+          "relation": "references"
+        },
+        {
+          "source_doc": "engagement_survey",
+          "target_doc": "behavior_issue_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "engagement_survey",
+          "target_doc": "behavior_issue_case",
+          "relation": "create_record",
+          "action_id": "close"
+        },
+        {
+          "source_doc": "organizational_unit",
+          "target_doc": "position_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "organizational_unit",
+          "target_doc": "reporting_line",
+          "relation": "references"
+        },
+        {
+          "source_doc": "organizational_unit",
+          "target_doc": "org_change_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "organizational_unit",
+          "target_doc": "team_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "position_record",
+          "target_doc": "organizational_unit",
+          "relation": "references"
+        },
+        {
+          "source_doc": "position_record",
+          "target_doc": "reporting_line",
+          "relation": "references"
+        },
+        {
+          "source_doc": "position_record",
+          "target_doc": "team_assignment",
+          "relation": "references"
+        },
+        {
+          "source_doc": "org_change_case",
+          "target_doc": "organizational_unit",
+          "relation": "references"
+        },
+        {
+          "source_doc": "org_change_case",
+          "target_doc": "position_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "org_change_case",
+          "target_doc": "reporting_line",
+          "relation": "references"
+        },
+        {
+          "source_doc": "org_change_case",
+          "target_doc": "position_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "reporting_line",
+          "target_doc": "organizational_unit",
+          "relation": "references"
+        },
+        {
+          "source_doc": "reporting_line",
+          "target_doc": "position_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "reporting_line",
+          "target_doc": "org_change_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "delegation_record",
+          "target_doc": "decision_authority_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "delegation_record",
+          "target_doc": "team_assignment",
+          "relation": "references"
+        },
+        {
+          "source_doc": "delegation_record",
+          "target_doc": "decision_authority_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "team_checkin",
+          "target_doc": "team_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_checkin",
+          "target_doc": "management_action_item",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_assignment",
+          "target_doc": "team_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_assignment",
+          "target_doc": "position_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_assignment",
+          "target_doc": "delegation_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_assignment",
+          "target_doc": "team_record",
+          "relation": "create_record",
+          "action_id": "confirm"
+        },
+        {
+          "source_doc": "team_record",
+          "target_doc": "organizational_unit",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_record",
+          "target_doc": "team_assignment",
+          "relation": "references"
+        },
+        {
+          "source_doc": "team_record",
+          "target_doc": "team_checkin",
+          "relation": "references"
+        }
+      ]
+    }
   }
 }

@@ -4,5 +4,659 @@
   "app_id": "leadership_organizational_management",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Change Management KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "change_management",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Change Management summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "change_management",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Change Management charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "change_management",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "change_management_trend_line",
+            "label": "Change Management trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "change_management_volume_column",
+            "label": "Change Management volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "change_management_distribution_donut",
+            "label": "Change Management distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "adoption_status_report_trend_line",
+            "label": "Adoption Status Report trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "adoption_status_report_volume_column",
+            "label": "Adoption Status Report volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "adoption_status_report_distribution_donut",
+            "label": "Adoption Status Report distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "change_communication_trend_line",
+            "label": "Change Communication trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "change_communication_volume_column",
+            "label": "Change Communication volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "change_communication_distribution_donut",
+            "label": "Change Communication distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "change_initiative_trend_line",
+            "label": "Change Initiative trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "change_initiative_volume_column",
+            "label": "Change Initiative volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "change_initiative_distribution_donut",
+            "label": "Change Initiative distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "stakeholder_impact_record_trend_line",
+            "label": "Stakeholder Impact Record trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "stakeholder_impact_record_volume_column",
+            "label": "Stakeholder Impact Record volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "stakeholder_impact_record_distribution_donut",
+            "label": "Stakeholder Impact Record distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Change Management reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "change_management",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "change_management",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "change_management",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "change_management",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "change_management",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Change Management Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Change Management Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Adoption Status Report Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Adoption Status Report Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "change_management_trend_line",
+        "label": "Change Management trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "change_management_volume_column",
+        "label": "Change Management volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "change_management_distribution_donut",
+        "label": "Change Management distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "adoption_status_report_trend_line",
+        "label": "Adoption Status Report trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "adoption_status_report_volume_column",
+        "label": "Adoption Status Report volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "adoption_status_report_distribution_donut",
+        "label": "Adoption Status Report distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "change_communication_trend_line",
+        "label": "Change Communication trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "change_communication_volume_column",
+        "label": "Change Communication volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "change_communication_distribution_donut",
+        "label": "Change Communication distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "change_initiative_trend_line",
+        "label": "Change Initiative trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "change_initiative_volume_column",
+        "label": "Change Initiative volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "change_initiative_distribution_donut",
+        "label": "Change Initiative distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "stakeholder_impact_record_trend_line",
+        "label": "Stakeholder Impact Record trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "stakeholder_impact_record_volume_column",
+        "label": "Stakeholder Impact Record volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "stakeholder_impact_record_distribution_donut",
+        "label": "Stakeholder Impact Record distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "adoption_status_report",
+        "title": "Adoption Status Report",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "change_communication",
+        "title": "Change Communication",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "change_initiative",
+        "title": "Change Initiative",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "stakeholder_impact_record",
+        "title": "Stakeholder Impact Record",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "change_initiative",
+      "change_communication",
+      "behavior_issue_case",
+      "stakeholder_impact_record",
+      "adoption_status_report"
+    ],
+    "upstream_docs": [
+      "change_initiative",
+      "change_communication",
+      "behavior_issue_case",
+      "stakeholder_impact_record",
+      "adoption_status_report"
+    ],
+    "downstream_docs": [
+      "stakeholder_impact_record"
+    ],
+    "actors": [
+      "case owner"
+    ],
+    "downstream_effects": [],
+    "emits_records": [
+      {
+        "action_id": "approve",
+        "target_doc": "stakeholder_impact_record",
+        "effect_type": "create_record"
+      },
+      {
+        "action_id": "activate",
+        "target_doc": "stakeholder_impact_record",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "change_initiative",
+      "change_communication",
+      "behavior_issue_case",
+      "stakeholder_impact_record",
+      "adoption_status_report"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "adoption_status_report",
+        "target_doc": "change_initiative",
+        "relation": "references"
+      },
+      {
+        "source_doc": "adoption_status_report",
+        "target_doc": "change_communication",
+        "relation": "references"
+      },
+      {
+        "source_doc": "adoption_status_report",
+        "target_doc": "behavior_issue_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_communication",
+        "target_doc": "change_initiative",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_communication",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_communication",
+        "target_doc": "adoption_status_report",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_communication",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "change_communication",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "adoption_status_report",
+        "relation": "references"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "create_record",
+        "action_id": "approve"
+      },
+      {
+        "source_doc": "change_initiative",
+        "target_doc": "stakeholder_impact_record",
+        "relation": "create_record",
+        "action_id": "activate"
+      },
+      {
+        "source_doc": "stakeholder_impact_record",
+        "target_doc": "change_initiative",
+        "relation": "references"
+      },
+      {
+        "source_doc": "stakeholder_impact_record",
+        "target_doc": "change_communication",
+        "relation": "references"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "change_initiative",
+          "kind": "doc"
+        },
+        {
+          "id": "change_communication",
+          "kind": "doc"
+        },
+        {
+          "id": "behavior_issue_case",
+          "kind": "doc"
+        },
+        {
+          "id": "stakeholder_impact_record",
+          "kind": "doc"
+        },
+        {
+          "id": "adoption_status_report",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "adoption_status_report",
+          "target_doc": "change_initiative",
+          "relation": "references"
+        },
+        {
+          "source_doc": "adoption_status_report",
+          "target_doc": "change_communication",
+          "relation": "references"
+        },
+        {
+          "source_doc": "adoption_status_report",
+          "target_doc": "behavior_issue_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_communication",
+          "target_doc": "change_initiative",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_communication",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_communication",
+          "target_doc": "adoption_status_report",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_communication",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "change_communication",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "adoption_status_report",
+          "relation": "references"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "create_record",
+          "action_id": "approve"
+        },
+        {
+          "source_doc": "change_initiative",
+          "target_doc": "stakeholder_impact_record",
+          "relation": "create_record",
+          "action_id": "activate"
+        },
+        {
+          "source_doc": "stakeholder_impact_record",
+          "target_doc": "change_initiative",
+          "relation": "references"
+        },
+        {
+          "source_doc": "stakeholder_impact_record",
+          "target_doc": "change_communication",
+          "relation": "references"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }

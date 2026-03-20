@@ -4,5 +4,506 @@
   "app_id": "leadership_organizational_management",
   "type": "module",
   "status": "draft",
-  "supports_submodules": true
+  "supports_submodules": true,
+  "ui": {
+    "icon_key": "apps",
+    "accent": "#246f89",
+    "logo_image": null,
+    "cover_image": null
+  },
+  "dashboard": {
+    "version": 1,
+    "surface": "module",
+    "hero": {
+      "variant": "summary_strip",
+      "show_breadcrumb": true,
+      "show_title": true
+    },
+    "navigation": {
+      "primary_children": "docs",
+      "flatten_submodules_in_ui": true
+    },
+    "blocks": [
+      {
+        "id": "kpis",
+        "type": "kpi_cards",
+        "title": "Organizational Behavior KPIs",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "organizational_behavior",
+          "metric_family": "overview"
+        }
+      },
+      {
+        "id": "summaries",
+        "type": "summary_cards",
+        "title": "Organizational Behavior summaries",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "organizational_behavior",
+          "metric_family": "summary"
+        }
+      },
+      {
+        "id": "charts",
+        "type": "chart_group",
+        "title": "Organizational Behavior charts",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "organizational_behavior",
+          "metric_family": "trend"
+        },
+        "chart_specs": [
+          {
+            "id": "organizational_behavior_trend_line",
+            "label": "Organizational Behavior trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "organizational_behavior_volume_column",
+            "label": "Organizational Behavior volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "organizational_behavior_distribution_donut",
+            "label": "Organizational Behavior distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "behavior_issue_case_trend_line",
+            "label": "Behavior Issue Case trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "behavior_issue_case_volume_column",
+            "label": "Behavior Issue Case volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "behavior_issue_case_distribution_donut",
+            "label": "Behavior Issue Case distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "culture_observation_trend_line",
+            "label": "Culture Observation trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "culture_observation_volume_column",
+            "label": "Culture Observation volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "culture_observation_distribution_donut",
+            "label": "Culture Observation distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          },
+          {
+            "id": "engagement_survey_trend_line",
+            "label": "Engagement Survey trend",
+            "chart_type": "line",
+            "series_role": "time_series",
+            "metric_family": "trend",
+            "x_field": "period",
+            "y_field": "value"
+          },
+          {
+            "id": "engagement_survey_volume_column",
+            "label": "Engagement Survey volume",
+            "chart_type": "column",
+            "series_role": "comparison",
+            "metric_family": "summary",
+            "x_field": "category",
+            "y_field": "count"
+          },
+          {
+            "id": "engagement_survey_distribution_donut",
+            "label": "Engagement Survey distribution",
+            "chart_type": "donut",
+            "series_role": "distribution",
+            "metric_family": "summary",
+            "segment_field": "category",
+            "value_field": "value"
+          }
+        ]
+      },
+      {
+        "id": "reports",
+        "type": "report_links",
+        "title": "Organizational Behavior reports",
+        "data_source": {
+          "kind": "db",
+          "entity_scope": "module",
+          "entity_id": "organizational_behavior",
+          "metric_family": "reporting"
+        }
+      }
+    ]
+  },
+  "reporting": {
+    "supports_kpis": true,
+    "supports_summaries": true,
+    "supports_charts": true,
+    "supports_reports": true,
+    "default_time_grain": "month",
+    "default_comparison": "previous_period",
+    "default_currency_mode": "base_currency",
+    "metric_sources": [
+      {
+        "id": "overview",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "organizational_behavior",
+        "metric_family": "overview"
+      },
+      {
+        "id": "summary",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "organizational_behavior",
+        "metric_family": "summary"
+      },
+      {
+        "id": "trend",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "organizational_behavior",
+        "metric_family": "trend"
+      },
+      {
+        "id": "reporting",
+        "kind": "db",
+        "entity_scope": "module",
+        "entity_id": "organizational_behavior",
+        "metric_family": "reporting"
+      }
+    ],
+    "report_registry": [
+      {
+        "id": "overview_report",
+        "label": "Organizational Behavior Overview",
+        "report_type": "dashboard_summary",
+        "surface": "module"
+      },
+      {
+        "id": "trend_report",
+        "label": "Organizational Behavior Trends",
+        "report_type": "trend_analysis",
+        "surface": "module"
+      },
+      {
+        "id": "summary_report",
+        "label": "Behavior Issue Case Summary",
+        "report_type": "summary_report",
+        "surface": "doc"
+      },
+      {
+        "id": "detail_report",
+        "label": "Behavior Issue Case Detail",
+        "report_type": "detail_report",
+        "surface": "doc"
+      }
+    ],
+    "chart_library": {
+      "renderer": "recharts",
+      "recommended_package": "recharts",
+      "source": "https://recharts.org/en-US"
+    },
+    "chart_registry": [
+      {
+        "id": "organizational_behavior_trend_line",
+        "label": "Organizational Behavior trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "organizational_behavior_volume_column",
+        "label": "Organizational Behavior volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "organizational_behavior_distribution_donut",
+        "label": "Organizational Behavior distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "behavior_issue_case_trend_line",
+        "label": "Behavior Issue Case trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "behavior_issue_case_volume_column",
+        "label": "Behavior Issue Case volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "behavior_issue_case_distribution_donut",
+        "label": "Behavior Issue Case distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "culture_observation_trend_line",
+        "label": "Culture Observation trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "culture_observation_volume_column",
+        "label": "Culture Observation volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "culture_observation_distribution_donut",
+        "label": "Culture Observation distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      },
+      {
+        "id": "engagement_survey_trend_line",
+        "label": "Engagement Survey trend",
+        "chart_type": "line",
+        "series_role": "time_series",
+        "metric_family": "trend",
+        "x_field": "period",
+        "y_field": "value"
+      },
+      {
+        "id": "engagement_survey_volume_column",
+        "label": "Engagement Survey volume",
+        "chart_type": "column",
+        "series_role": "comparison",
+        "metric_family": "summary",
+        "x_field": "category",
+        "y_field": "count"
+      },
+      {
+        "id": "engagement_survey_distribution_donut",
+        "label": "Engagement Survey distribution",
+        "chart_type": "donut",
+        "series_role": "distribution",
+        "metric_family": "summary",
+        "segment_field": "category",
+        "value_field": "value"
+      }
+    ],
+    "source_docs": [],
+    "source_fields": [],
+    "child_sources": [
+      {
+        "id": "behavior_issue_case",
+        "title": "Behavior Issue Case",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "culture_observation",
+        "title": "Culture Observation",
+        "surface": null,
+        "source_docs": []
+      },
+      {
+        "id": "engagement_survey",
+        "title": "Engagement Survey",
+        "surface": null,
+        "source_docs": []
+      }
+    ]
+  },
+  "flow": {
+    "related_docs": [
+      "culture_observation",
+      "engagement_survey",
+      "behavior_issue_case"
+    ],
+    "upstream_docs": [
+      "culture_observation",
+      "engagement_survey",
+      "behavior_issue_case"
+    ],
+    "downstream_docs": [
+      "behavior_issue_case"
+    ],
+    "actors": [
+      "case owner"
+    ],
+    "downstream_effects": [],
+    "emits_records": [
+      {
+        "action_id": "close",
+        "target_doc": "behavior_issue_case",
+        "effect_type": "create_record"
+      }
+    ],
+    "handoff_targets": [
+      "culture_observation",
+      "engagement_survey",
+      "behavior_issue_case"
+    ],
+    "graph_edges": [
+      {
+        "source_doc": "behavior_issue_case",
+        "target_doc": "culture_observation",
+        "relation": "references"
+      },
+      {
+        "source_doc": "behavior_issue_case",
+        "target_doc": "engagement_survey",
+        "relation": "references"
+      },
+      {
+        "source_doc": "culture_observation",
+        "target_doc": "engagement_survey",
+        "relation": "references"
+      },
+      {
+        "source_doc": "culture_observation",
+        "target_doc": "behavior_issue_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "engagement_survey",
+        "target_doc": "culture_observation",
+        "relation": "references"
+      },
+      {
+        "source_doc": "engagement_survey",
+        "target_doc": "behavior_issue_case",
+        "relation": "references"
+      },
+      {
+        "source_doc": "engagement_survey",
+        "target_doc": "behavior_issue_case",
+        "relation": "create_record",
+        "action_id": "close"
+      }
+    ],
+    "operating_graph": {
+      "nodes": [
+        {
+          "id": "culture_observation",
+          "kind": "doc"
+        },
+        {
+          "id": "engagement_survey",
+          "kind": "doc"
+        },
+        {
+          "id": "behavior_issue_case",
+          "kind": "doc"
+        }
+      ],
+      "edges": [
+        {
+          "source_doc": "behavior_issue_case",
+          "target_doc": "culture_observation",
+          "relation": "references"
+        },
+        {
+          "source_doc": "behavior_issue_case",
+          "target_doc": "engagement_survey",
+          "relation": "references"
+        },
+        {
+          "source_doc": "culture_observation",
+          "target_doc": "engagement_survey",
+          "relation": "references"
+        },
+        {
+          "source_doc": "culture_observation",
+          "target_doc": "behavior_issue_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "engagement_survey",
+          "target_doc": "culture_observation",
+          "relation": "references"
+        },
+        {
+          "source_doc": "engagement_survey",
+          "target_doc": "behavior_issue_case",
+          "relation": "references"
+        },
+        {
+          "source_doc": "engagement_survey",
+          "target_doc": "behavior_issue_case",
+          "relation": "create_record",
+          "action_id": "close"
+        }
+      ]
+    }
+  },
+  "contract_version": 1
 }
